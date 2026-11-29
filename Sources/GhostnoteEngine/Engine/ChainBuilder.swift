@@ -5,10 +5,14 @@ enum ChainBuilder {
     /// Puts the app scope first, then the scopes of the app's manifest or the default document scope, with a site scope above the first web page.
     /// `script` holds the entries that the app's script returned, and nil when the script failed, so the default applies and the cause is logged where it failed (R-004-02).
     static func chain(for reading: FrontReading, manifests: ManifestSet = .empty, script: [ScriptEntry]? = nil) -> ContextChain {
-        let app = ContextScope(level: "app", state: .found(.app(reading.app)))
+        let app = ChainBuilder.appScope(for: reading)
         let listed = ChainBuilder.manifestScopes(for: reading, manifests: manifests, script: script)
         let scopes = listed.isEmpty ? [ChainBuilder.document(for: reading)] : listed
         return ContextChain(scopes: [app] + ChainBuilder.addingSite(to: scopes, manifests: manifests))
+    }
+
+    static func appScope(for reading: FrontReading) -> ContextScope {
+        ContextScope(level: "app", state: .found(.app(reading.app)))
     }
 
     /// Tries AXDocument, then AXURL, then the window title, and takes the first that gives a key.

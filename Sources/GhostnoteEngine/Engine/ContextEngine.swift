@@ -57,7 +57,7 @@ public actor ContextEngine {
         self.current
     }
 
-    /// Publishes the chain of a reading at once, or after the script of the app's manifest ran.
+    /// Publishes the chain of a reading at once, or the app scope at once and the full chain after the script of the app's manifest ran.
     /// Each reading supersedes the script of the one before, so a result for an older reading never replaces a newer chain.
     func receive(_ reading: FrontReading) {
         self.supersedeScript()
@@ -65,6 +65,12 @@ public actor ContextEngine {
         guard case .bundleID(let bundleID) = reading.app, case .script(let file)? = self.manifests.apps[bundleID]?.body else {
             self.publish(ChainBuilder.chain(for: reading, manifests: self.manifests))
             return
+        }
+
+        // The engine never keeps the previous app's chain (R-002-13), and the same app keeps its last chain so rows do not flash.
+        let appScope = ChainBuilder.appScope(for: reading)
+        if self.current?.scopes.first != appScope {
+            self.publish(ContextChain(scopes: [appScope]))
         }
 
         let generation = self.generation

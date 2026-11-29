@@ -52,6 +52,7 @@ struct ScriptEngineTests {
 
         // when the script returns a page
         runner.finish(ScriptEngineTests.page("https://example.com/a"))
+        _ = await chains.next()
         let first = await chains.next()
         await engine.stop()
 
@@ -94,6 +95,7 @@ struct ScriptEngineTests {
         _ = await starts.next()
 
         runner.fail(error)
+        _ = await chains.next()
         let first = await chains.next()
         await engine.stop()
 
@@ -108,10 +110,56 @@ struct ScriptEngineTests {
         _ = await starts.next()
 
         runner.finish("hello")
+        _ = await chains.next()
         let first = await chains.next()
         await engine.stop()
 
         #expect(first == ChainBuilder.chain(for: ScriptEngineTests.reading("com.browser", title: "T")))
+    }
+
+    @Test("A change to a script app publishes the app scope at once, and the result replaces it")
+    func appScopeFirst() async {
+        // given a plain app in front, and a subscriber
+        var (engine, source, runner, chains) = await ScriptEngineTests.started()
+        var starts = runner.starts.makeAsyncIterator()
+        source.send(ScriptEngineTests.reading("com.plain"))
+        let plain = await chains.next()
+
+        // when the browser comes to the front, and later its script returns
+        source.send(ScriptEngineTests.reading("com.browser"))
+        _ = await starts.next()
+        let appOnly = await chains.next()
+        runner.finish(ScriptEngineTests.page("https://example.com/a"))
+        let full = await chains.next()
+        await engine.stop()
+
+        // then the subscriber sees the app scope alone before the full chain, and never the plain chain again
+        #expect(plain == ChainBuilder.chain(for: ScriptEngineTests.reading("com.plain")))
+        #expect(appOnly == ContextChain(scopes: [ChainBuilder.appScope(for: ScriptEngineTests.reading("com.browser"))]))
+        #expect(full == ScriptEngineTests.pageChain("https://example.com/a"))
+    }
+
+    @Test("The same app keeps its last chain while its script runs again")
+    func sameAppKeepsChain() async {
+        // given the browser with a published page
+        var (engine, source, runner, chains) = await ScriptEngineTests.started()
+        var starts = runner.starts.makeAsyncIterator()
+        source.send(ScriptEngineTests.reading("com.browser"))
+        _ = await starts.next()
+        _ = await chains.next()
+        runner.finish(ScriptEngineTests.page("https://example.com/a"))
+        _ = await chains.next()
+
+        // when the browser reports again and its script returns another page
+        source.send(ScriptEngineTests.reading("com.browser", title: "two"))
+        _ = await starts.next()
+        #expect(await engine.currentChain() == ScriptEngineTests.pageChain("https://example.com/a"))
+        runner.finish(ScriptEngineTests.page("https://example.com/b"))
+        let next = await chains.next()
+        await engine.stop()
+
+        // then no app-only chain came between the two pages
+        #expect(next == ScriptEngineTests.pageChain("https://example.com/b"))
     }
 
     @Test("A script result that arrives after the front app changed is dropped")
@@ -121,6 +169,7 @@ struct ScriptEngineTests {
         var starts = runner.starts.makeAsyncIterator()
         source.send(ScriptEngineTests.reading("com.browser"))
         _ = await starts.next()
+        _ = await chains.next()
         source.send(ScriptEngineTests.reading("com.plain"))
         let plain = await chains.next()
 
@@ -147,17 +196,18 @@ struct ScriptEngineTests {
         runner.finish(ScriptEngineTests.page("https://example.com/a"))
         await Wait.window(100)
 
-        // then the engine has no chain
-        #expect(await engine.currentChain() == nil)
+        // then the chain is still the app scope alone
+        #expect(await engine.currentChain() == ContextChain(scopes: [ChainBuilder.appScope(for: ScriptEngineTests.reading("com.browser"))]))
     }
 
     @Test("An older script result never replaces the result of a newer reading")
     func olderResultDropped() async {
-        // given two readings of the browser, each with its own script run
+        // given two readings of the browser, each with its own script run, after the app scope alone
         var (engine, source, runner, chains) = await ScriptEngineTests.started()
         var starts = runner.starts.makeAsyncIterator()
         source.send(ScriptEngineTests.reading("com.browser", title: "one"))
         _ = await starts.next()
+        _ = await chains.next()
         source.send(ScriptEngineTests.reading("com.browser", title: "two"))
         _ = await starts.next()
 
