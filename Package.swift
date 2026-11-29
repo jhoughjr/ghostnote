@@ -6,14 +6,23 @@ let package = Package(
     platforms: [.macOS(.v15)],
     products: [
         .library(name: "GhostnoteEngine", targets: ["GhostnoteEngine"]),
+        .executable(name: "GhostnotePanel", targets: ["GhostnotePanel"]),
     ],
     targets: [
         .target(
             name: "GhostnoteEngine"
         ),
+        .executableTarget(
+            name: "GhostnotePanel",
+            dependencies: ["GhostnoteEngine"]
+        ),
         .testTarget(
             name: "GhostnoteEngineTests",
             dependencies: ["GhostnoteEngine"]
+        ),
+        .testTarget(
+            name: "GhostnotePanelTests",
+            dependencies: ["GhostnotePanel"]
         ),
     ]
 )
