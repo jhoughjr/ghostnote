@@ -35,6 +35,33 @@ A site manifest has `schema` (1), `host`, and optional rules that change only th
 A host matches itself and its subdomains.
 Every web page also gets a site scope with its host, just above the page scope, and no manifest is needed for that.
 
+## Note files
+
+The `GhostnoteStore` library keeps each note as one Markdown file in a folder that you choose.
+You can keep a personal folder and a team folder, and the two stay apart. The team folder can be missing.
+The store makes the folder names once, and it never renames a file.
+
+- An app note is `apps/<App>/<App>.md`, and a window title note sits beside it.
+- A site note is `sites/<host>/<host>.md`, and a page note sits beside it as a slug.
+- A file note is `files/<name> (<parent>).md`.
+  File and URL notes are shared by all apps, and app and title notes stay under their app.
+- A name that is taken gets a number.
+
+Each file starts with front matter between two `---` lines:
+`ghostnote` (1), `id`, `version`, `scope` (`app`, `site`, `url`, `file` or `title`), `key`, `portable`, `author`, `created` and `modified`.
+The `id` never changes, and the `version` rises by one on each save.
+A save is refused when the file on disk has another version than the note, so a sync tool's newer file is not lost.
+A front matter key that the store does not know is kept on save.
+A file that is not a note, or has broken front matter, is skipped, logged, and never rewritten.
+
+The `key` is the bundle identifier or path of an app, the app key and the title joined by ` :: `, the URL key of a site or page, or the path of a file.
+A team note for a file in a git repository uses `portable` as its key: `<host>/<repository path>#<path in repository>`, read from the `origin` remote.
+A team note for a file outside a repository writes your home folder as `~`.
+
+The store keeps an index in `~/Library/Application Support/Ghostnote/index.json`.
+It lists the notes and holds the bookmark data of file notes, which finds a note again when its file moves.
+You can delete the index, and the store rebuilds it from the folders. Only the bookmarks are lost.
+
 ## Plan for the first release
 
 - An app note always shows. A document note shows when the engine finds a document, a file, or a URL.
