@@ -28,7 +28,10 @@ struct ChainBuilderTests {
         ] as [(FrontReading, ScopeState)]
     )
     func fallback(reading: FrontReading, expected: ScopeState) {
-        #expect(ChainBuilder.chain(for: reading).scopes == [ChainBuilderTests.appScope, ContextScope(level: "document", state: expected)])
+        // A web page also gets a site scope between the two, which the site tests cover.
+        let scopes = ChainBuilder.chain(for: reading).scopes
+        #expect(scopes.first == ChainBuilderTests.appScope)
+        #expect(scopes.last == ContextScope(level: "document", state: expected))
     }
 
     @Test("A file document gives a file key")

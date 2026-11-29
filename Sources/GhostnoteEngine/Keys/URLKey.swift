@@ -10,6 +10,11 @@ public struct URLKey: Sendable, Hashable {
 
     public let string: String
 
+    /// The lowercased host of the key, which names the site scope of the page (R-004-03).
+    var host: String? {
+        URLComponents(string: self.string)?.host
+    }
+
     /// Returns nil for a string that is not an http or https address with a host.
     public init?(_ raw: String) {
         guard var parts = URLComponents(string: raw) else { return nil }
