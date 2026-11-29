@@ -59,6 +59,19 @@ extension ManifestSet {
         return set
     }
 
+    /// Loads the manifests that ship in the package, then the ones in `~/Library/Application Support/Ghostnote/Manifests` (R-004-03).
+    static func standard() -> ManifestSet {
+        let bundled = Bundle.module.url(forResource: "Manifests", withExtension: nil)
+        if bundled == nil {
+            ManifestSet.logger.error("The bundled manifests are missing from the package resources.")
+        }
+        let user = FileManager.default
+            .urls(for: .applicationSupportDirectory, in: .userDomainMask)
+            .first?
+            .appending(path: "Ghostnote/Manifests")
+        return ManifestSet.load(bundled: bundled, user: user)
+    }
+
     private mutating func add(_ manifest: Manifest) {
         switch manifest {
         case .app(let app):

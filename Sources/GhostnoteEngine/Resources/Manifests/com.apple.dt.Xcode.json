@@ -1,0 +1,8 @@
+{
+    "schema": 1,
+    "bundleID": "com.apple.dt.Xcode",
+    "scopes": [
+        { "level": "project", "from": "AXTitle", "as": "title", "match": "^(.+?) — " },
+        { "level": "file", "from": "AXDocument", "as": "file" }
+    ]
+}

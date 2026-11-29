@@ -163,3 +163,51 @@ struct ManifestLoaderTests {
         #expect(set.apps.keys.sorted() == ["com.a"])
     }
 }
+
+// MARK: - The bundled manifests
+
+@Suite("Bundled manifests", .timeLimit(.minutes(1)))
+struct BundledManifestTests {
+    static let set = ManifestSet.load(
+        bundled: Bundle.module.url(forResource: "Manifests", withExtension: nil),
+        user: nil
+    )
+
+    @Test("The package ships the four manifests and nothing is skipped")
+    func shipped() {
+        #expect(BundledManifestTests.set.apps.keys.sorted() == ["com.apple.Safari", "com.apple.dt.Xcode", "com.google.Chrome"])
+        #expect(BundledManifestTests.set.sites.keys.sorted() == ["youtube.com"])
+    }
+
+    @Test("Safari and Chrome name a script that exists beside the manifest", arguments: ["com.apple.Safari", "com.google.Chrome"])
+    func browserScripts(bundleID: String) throws {
+        guard case .script(let file)? = BundledManifestTests.set.apps[bundleID]?.body else {
+            Issue.record("The manifest of \(bundleID) has no script.")
+            return
+        }
+        #expect(FileManager.default.fileExists(atPath: file.path))
+    }
+
+    @Test("Xcode gives the project from the title and the file from the document")
+    func xcode() {
+        let reading = FrontReading(
+            app: .bundleID("com.apple.dt.Xcode"),
+            trusted: true,
+            document: "file:///usr/lib",
+            url: nil,
+            title: "ghostnote \u{2014} Package.swift"
+        )
+        let chain = ChainBuilder.chain(for: reading, manifests: BundledManifestTests.set)
+
+        #expect(chain.scopes.map(\.level) == ["app", "project", "file"])
+        #expect(chain.scopes[1].state == .found(.title(app: .bundleID("com.apple.dt.Xcode"), title: "ghostnote")))
+    }
+
+    @Test("YouTube keeps v and list, for the site and its subdomains")
+    func youtube() {
+        let reading = FrontReading(app: .bundleID("com.example.other"), trusted: true, document: nil, url: "https://m.youtube.com/watch?v=1&t=5&list=L", title: nil)
+        let chain = ChainBuilder.chain(for: reading, manifests: BundledManifestTests.set)
+
+        #expect(chain.scopes.last?.state == .found(.url(URLKey("https://m.youtube.com/watch?v=1&list=L")!)))
+    }
+}
