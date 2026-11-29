@@ -10,7 +10,8 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "GhostnoteEngine"
+            name: "GhostnoteEngine",
+            resources: [.copy("Resources/Manifests")]
         ),
         .executableTarget(
             name: "GhostnotePanel",
