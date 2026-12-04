@@ -10,7 +10,34 @@ It finds the current context with the Accessibility API, and with small JSON man
 
 ## Status
 
-The project is at its start. No build is available yet.
+The Mac app for one person is built, and there is no download yet.
+There is no server and no team sync, no live editing, and no notarized build or updater.
+
+## The app
+
+The app is a menu bar app with no Dock icon, and it needs macOS 15 or later.
+`Ghostnote.xcodeproj` holds the app target, which sits in `App/` and uses the Swift package.
+XcodeGen makes the project from `project.yml`, and both files are committed.
+Run `xcodegen generate` after you add or remove a file in `App/`.
+The project signs with the development certificate of team `L9G66SYUL8`. A build with `CODE_SIGNING_ALLOWED=NO` signs nothing.
+
+    xcodebuild -project Ghostnote.xcodeproj -scheme Ghostnote build
+
+- Option Command N opens the panel on the current context. You can record another hotkey in Settings.
+- The panel never makes Ghostnote the front app. An unpinned panel hides when it loses the key, and a pinned panel stays and follows the context.
+- The panel shows the app note first, and each deeper scope under it, widest first.
+  A scope that reads no permission shows a row that opens the Accessibility setting. App notes need no permission.
+- The editor shows the Markdown source styled, with larger headings, bold, italic, and `- [ ]` boxes that a click toggles. The file holds the text you typed.
+- Typing saves after a short pause. A note is made only when you type in an empty scope.
+  A save that the store refuses because the file on disk is newer shows that note, and keeps your text until you pick one.
+- The settings hold the personal folder (`~/Documents/Ghostnote` by default), the optional team folder, the hotkey, and the author name.
+  With a team folder, personal and team notes sit side by side, and the column you type in picks the folder of a new note.
+- The menu bar icon gets a dot when a scope of the current context has a note. The menu opens the notes folder in Finder.
+
+For a check that must not touch your folders, launch the binary with `GHOSTNOTE_HOME` set to a temporary folder.
+The app then keeps notes, the index and the settings under that folder and in memory, and writes to no other place.
+
+`GhostnotePanel` stays as a developer tool: `swift run GhostnotePanel` shows the raw chain.
 
 ## Manifests
 
