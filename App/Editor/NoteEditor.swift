@@ -14,6 +14,9 @@ final class NoteEditor: NSObject, NSTextViewDelegate {
     private static let pause = Duration.milliseconds(800)
 
     let view = NSStackView()
+
+    /// Called after each write, so the menu mark follows a note that was just made.
+    var onSaved: (() -> Void)?
     private let textView = EditorTextView()
     private let store: NoteStore
     private let folder: NoteFolder?
@@ -121,6 +124,7 @@ final class NoteEditor: NSObject, NSTextViewDelegate {
             do {
                 try await self.write(body)
                 self.banner?.hide()
+                self.onSaved?()
             } catch StoreError.stale(let current) {
                 self.hold(current)
             } catch StoreError.exists(let existing) {

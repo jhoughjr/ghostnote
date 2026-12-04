@@ -15,6 +15,7 @@
 		0DAA82759F7F9A11A7F34872 /* LaunchEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C93F87107714A63688D65CD /* LaunchEnvironment.swift */; };
 		115A3F5D7F98A5DB8D9A6C14 /* MemoryStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = D82DC1B67181AA070C3AF89B /* MemoryStorage.swift */; };
 		18918DF03D3D05EAF037E9A6 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32C61C989FF9A02A20DD8AD8 /* AppSettings.swift */; };
+		1B64A136C55E66189B639AFB /* HotKeyComboTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9764378E32A8AE5D41502E44 /* HotKeyComboTests.swift */; };
 		272ED24E0E1DC12F09CE9F5A /* ScopeSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2552A9F01DD8ED019F6D644 /* ScopeSection.swift */; };
 		282B66F611C9AB421EF347CF /* MarkdownTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69CEDFBD4090B40047C0CDFD /* MarkdownTheme.swift */; };
 		2CAB540EE45DC78902C40749 /* SettingsStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF3BD7CBA898495B7B536A49 /* SettingsStorage.swift */; };
@@ -22,6 +23,7 @@
 		53C7CFAD61FF0B22DC7E7D80 /* NotePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED79D1E77F396C1670142F3 /* NotePanel.swift */; };
 		544B62D32E569F0E90D0ABD6 /* ScopeSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2552A9F01DD8ED019F6D644 /* ScopeSection.swift */; };
 		5A5838BC6DB3A03F7703368E /* GhostnoteEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 8C8030ACC5335AD29C2DD30D /* GhostnoteEngine */; };
+		6D961F03CEF8E3D2130F1657 /* HotKeyCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 545FBD32FD5D24666BF99157 /* HotKeyCenter.swift */; };
 		808442E9B4431A554194EEA9 /* PanelModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ED279E3DAD34ABA14E312ED /* PanelModelTests.swift */; };
 		88CD54877C791968BC32225D /* MarkdownStyler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CEECE8F61C65024C0281775 /* MarkdownStyler.swift */; };
 		8CE97776D26D250039FA2073 /* GhostnoteStore in Frameworks */ = {isa = PBXBuildFile; productRef = 9D8A94CCDEE1A18F89649BE8 /* GhostnoteStore */; };
@@ -29,16 +31,21 @@
 		9D90879489B8ED6CF0F2B1CC /* NoteLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78FB769D6A4167F73EE55D42 /* NoteLibrary.swift */; };
 		9F693BC624BA3F6AADCA708C /* PanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4718F217997DD76587BC84B8 /* PanelController.swift */; };
 		AA771087F4DAC20CE77D83AC /* CheckboxToggle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F8BC1E0D91313DDD412F6E4 /* CheckboxToggle.swift */; };
+		AEA25644710D6C571338754B /* HotKeyCombo.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6770956E03D30E1E9E51F16 /* HotKeyCombo.swift */; };
 		BEE26CAC4AED22F27F8CE454 /* EditorTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E837368CB4BDEF40AB6CB2E6 /* EditorTextView.swift */; };
+		C28183261CB869C51EB6BB1A /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77DCBCB2C09174E200463ACE /* SettingsWindowController.swift */; };
 		C520A716E08AB8EF7A5C7515 /* GhostnoteStore in Frameworks */ = {isa = PBXBuildFile; productRef = 9B89D3294228A4B5C864A369 /* GhostnoteStore */; };
+		C6B84D94EE9ADF2F611D8A9F /* HotKeyCombo+Event.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EA0E666D965F85EC519399E /* HotKeyCombo+Event.swift */; };
 		C9F5D839AECA101C0241BC2A /* ConflictBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC58E073682C937B95F86E4D /* ConflictBanner.swift */; };
 		D5AB11FBA4EA76E4E3389125 /* CheckboxToggle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F8BC1E0D91313DDD412F6E4 /* CheckboxToggle.swift */; };
 		DAADBD5D2B9254C66FF68042 /* NoteEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3A3F37CE9EAC292871FF752 /* NoteEditor.swift */; };
 		DAFFDB3D5F2987D8A500BA2F /* MarkdownSpan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C0270F2002DADC2FB6574F3 /* MarkdownSpan.swift */; };
 		E04AADFBC5F9D1407793099C /* CheckboxToggleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65524C03479CB650C535633E /* CheckboxToggleTests.swift */; };
+		E4450728F7F31D791ADFFDAC /* HotKeyCombo.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6770956E03D30E1E9E51F16 /* HotKeyCombo.swift */; };
 		EAD355A01B33386CEF062C4B /* MarkdownStyler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CEECE8F61C65024C0281775 /* MarkdownStyler.swift */; };
 		EB0CF320C93AC90F8F9ED559 /* MarkdownSpan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C0270F2002DADC2FB6574F3 /* MarkdownSpan.swift */; };
 		F58DF607B5C5A4916D557D20 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E028439965AAFC56E4F622A7 /* AppDelegate.swift */; };
+		F9B7C0088627CAEE3F5C83EE /* HotKeyRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEAB2143AE9E86E3F4811E1E /* HotKeyRecorder.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -46,19 +53,24 @@
 		0CEECE8F61C65024C0281775 /* MarkdownStyler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownStyler.swift; sourceTree = "<group>"; };
 		12E98219223A5675C629CC1A /* UserDefaultsStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDefaultsStorage.swift; sourceTree = "<group>"; };
 		1C970BB2C3DEDCF322A919CF /* GhostnoteAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GhostnoteAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2EA0E666D965F85EC519399E /* HotKeyCombo+Event.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HotKeyCombo+Event.swift"; sourceTree = "<group>"; };
 		32C61C989FF9A02A20DD8AD8 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		3ED279E3DAD34ABA14E312ED /* PanelModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelModelTests.swift; sourceTree = "<group>"; };
 		4718F217997DD76587BC84B8 /* PanelController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelController.swift; sourceTree = "<group>"; };
 		47516287FCBCC5FBAB1FA355 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		4C3876FC9737BB88E4ED84D4 /* StatusMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusMenu.swift; sourceTree = "<group>"; };
+		545FBD32FD5D24666BF99157 /* HotKeyCenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKeyCenter.swift; sourceTree = "<group>"; };
 		65524C03479CB650C535633E /* CheckboxToggleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckboxToggleTests.swift; sourceTree = "<group>"; };
 		69CEDFBD4090B40047C0CDFD /* MarkdownTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownTheme.swift; sourceTree = "<group>"; };
+		77DCBCB2C09174E200463ACE /* SettingsWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowController.swift; sourceTree = "<group>"; };
 		78FB769D6A4167F73EE55D42 /* NoteLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteLibrary.swift; sourceTree = "<group>"; };
 		8C0270F2002DADC2FB6574F3 /* MarkdownSpan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownSpan.swift; sourceTree = "<group>"; };
 		8F8BC1E0D91313DDD412F6E4 /* CheckboxToggle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckboxToggle.swift; sourceTree = "<group>"; };
+		9764378E32A8AE5D41502E44 /* HotKeyComboTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKeyComboTests.swift; sourceTree = "<group>"; };
 		9C93F87107714A63688D65CD /* LaunchEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchEnvironment.swift; sourceTree = "<group>"; };
 		A2552A9F01DD8ED019F6D644 /* ScopeSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScopeSection.swift; sourceTree = "<group>"; };
 		A2A0E941F385E2EF2FE173BF /* ghostnote */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ghostnote; path = .; sourceTree = SOURCE_ROOT; };
+		C6770956E03D30E1E9E51F16 /* HotKeyCombo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKeyCombo.swift; sourceTree = "<group>"; };
 		D3A3F37CE9EAC292871FF752 /* NoteEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteEditor.swift; sourceTree = "<group>"; };
 		D82DC1B67181AA070C3AF89B /* MemoryStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryStorage.swift; sourceTree = "<group>"; };
 		D92E8480BBFB9FE8B6A920D5 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
@@ -69,6 +81,7 @@
 		E837368CB4BDEF40AB6CB2E6 /* EditorTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorTextView.swift; sourceTree = "<group>"; };
 		EC58E073682C937B95F86E4D /* ConflictBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConflictBanner.swift; sourceTree = "<group>"; };
 		EF3BD7CBA898495B7B536A49 /* SettingsStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStorage.swift; sourceTree = "<group>"; };
+		FEAB2143AE9E86E3F4811E1E /* HotKeyRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKeyRecorder.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -132,10 +145,21 @@
 			isa = PBXGroup;
 			children = (
 				65524C03479CB650C535633E /* CheckboxToggleTests.swift */,
+				9764378E32A8AE5D41502E44 /* HotKeyComboTests.swift */,
 				02C96A39B237FBF4EA28FDE9 /* MarkdownStylerTests.swift */,
 				3ED279E3DAD34ABA14E312ED /* PanelModelTests.swift */,
 			);
 			path = GhostnoteAppTests;
+			sourceTree = "<group>";
+		};
+		998179C79486359B0B118EDF /* HotKey */ = {
+			isa = PBXGroup;
+			children = (
+				545FBD32FD5D24666BF99157 /* HotKeyCenter.swift */,
+				C6770956E03D30E1E9E51F16 /* HotKeyCombo.swift */,
+				2EA0E666D965F85EC519399E /* HotKeyCombo+Event.swift */,
+			);
+			path = HotKey;
 			sourceTree = "<group>";
 		};
 		9A5E8022C816F70725C92FA7 /* Panel */ = {
@@ -172,9 +196,11 @@
 			isa = PBXGroup;
 			children = (
 				32C61C989FF9A02A20DD8AD8 /* AppSettings.swift */,
+				FEAB2143AE9E86E3F4811E1E /* HotKeyRecorder.swift */,
 				9C93F87107714A63688D65CD /* LaunchEnvironment.swift */,
 				D82DC1B67181AA070C3AF89B /* MemoryStorage.swift */,
 				EF3BD7CBA898495B7B536A49 /* SettingsStorage.swift */,
+				77DCBCB2C09174E200463ACE /* SettingsWindowController.swift */,
 				12E98219223A5675C629CC1A /* UserDefaultsStorage.swift */,
 			);
 			path = Settings;
@@ -187,6 +213,7 @@
 				47516287FCBCC5FBAB1FA355 /* Info.plist */,
 				D92E8480BBFB9FE8B6A920D5 /* main.swift */,
 				9A5F0D24A983D7F6D92CCAAD /* Editor */,
+				998179C79486359B0B118EDF /* HotKey */,
 				43365A678EF812C6AC1E516E /* Library */,
 				EB84AEF1578625763D558687 /* Markdown */,
 				AD7683E3E431F6597AB66C2A /* Menu */,
@@ -306,6 +333,8 @@
 			files = (
 				AA771087F4DAC20CE77D83AC /* CheckboxToggle.swift in Sources */,
 				E04AADFBC5F9D1407793099C /* CheckboxToggleTests.swift in Sources */,
+				E4450728F7F31D791ADFFDAC /* HotKeyCombo.swift in Sources */,
+				1B64A136C55E66189B639AFB /* HotKeyComboTests.swift in Sources */,
 				DAFFDB3D5F2987D8A500BA2F /* MarkdownSpan.swift in Sources */,
 				88CD54877C791968BC32225D /* MarkdownStyler.swift in Sources */,
 				0025A1045C6BF956F3F27EF0 /* MarkdownStylerTests.swift in Sources */,
@@ -324,6 +353,10 @@
 				D5AB11FBA4EA76E4E3389125 /* CheckboxToggle.swift in Sources */,
 				C9F5D839AECA101C0241BC2A /* ConflictBanner.swift in Sources */,
 				BEE26CAC4AED22F27F8CE454 /* EditorTextView.swift in Sources */,
+				6D961F03CEF8E3D2130F1657 /* HotKeyCenter.swift in Sources */,
+				C6B84D94EE9ADF2F611D8A9F /* HotKeyCombo+Event.swift in Sources */,
+				AEA25644710D6C571338754B /* HotKeyCombo.swift in Sources */,
+				F9B7C0088627CAEE3F5C83EE /* HotKeyRecorder.swift in Sources */,
 				0DAA82759F7F9A11A7F34872 /* LaunchEnvironment.swift in Sources */,
 				EB0CF320C93AC90F8F9ED559 /* MarkdownSpan.swift in Sources */,
 				EAD355A01B33386CEF062C4B /* MarkdownStyler.swift in Sources */,
@@ -336,6 +369,7 @@
 				061576C51D085180F2A89E46 /* PanelModel.swift in Sources */,
 				544B62D32E569F0E90D0ABD6 /* ScopeSection.swift in Sources */,
 				2CAB540EE45DC78902C40749 /* SettingsStorage.swift in Sources */,
+				C28183261CB869C51EB6BB1A /* SettingsWindowController.swift in Sources */,
 				963B68965D6B61EECC6520C5 /* StatusMenu.swift in Sources */,
 				4229F3E71DDD09A088D6C12B /* UserDefaultsStorage.swift in Sources */,
 				03DCD90730AE77A1675D7F3A /* main.swift in Sources */,

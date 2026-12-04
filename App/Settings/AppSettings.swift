@@ -1,20 +1,22 @@
 import Foundation
 import GhostnoteStore
 
-/// The app settings are the personal folder, the optional team folder, and the author name.
-/// Each setter saves at once and calls `onChange`, so the library and the panel follow.
+/// The app settings are the personal folder, the optional team folder, the hotkey, and the author name.
+/// Each setter saves at once and calls its callback, so the library, the panel and the hotkey follow.
 @MainActor
 final class AppSettings {
     private enum Key {
         static let personalFolder = "personalFolder"
         static let teamFolder = "teamFolder"
         static let author = "author"
+        static let hotKey = "hotKey"
     }
 
     private let storage: any SettingsStorage
     private let launch: LaunchEnvironment
 
     var onChange: (() -> Void)?
+    var onHotKeyChange: (() -> Void)?
 
     /// The default is `~/Documents/Ghostnote`, which the store makes at the first save.
     var personalFolder: URL {
@@ -53,6 +55,17 @@ final class AppSettings {
         set {
             self.storage.set(newValue, forKey: Key.author)
             self.onChange?()
+        }
+    }
+
+    /// Option Command N until the user picks another.
+    var hotKey: HotKeyCombo {
+        get {
+            self.storage.string(forKey: Key.hotKey).flatMap(HotKeyCombo.init(stored:)) ?? HotKeyCombo.standard
+        }
+        set {
+            self.storage.set(newValue.stored, forKey: Key.hotKey)
+            self.onHotKeyChange?()
         }
     }
 

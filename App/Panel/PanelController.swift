@@ -16,6 +16,9 @@ final class PanelController: NSObject, NSWindowDelegate {
     private var chain: ContextChain?
     private var editors: [NoteEditor] = []
 
+    /// Called with whether the current context has a note, each time the chain or a note changes.
+    var onMarkChange: ((Bool) -> Void)?
+
     var isPinned: Bool {
         self.pinButton.state == .on
     }
@@ -82,10 +85,34 @@ final class PanelController: NSObject, NSWindowDelegate {
     /// Reads the notes again after a folder change in the settings.
     func libraryChanged() {
         self.refresh(updatesPanel: self.isPanelVisible)
+        Task {
+            await self.updateMark()
+        }
+    }
+
+    /// Looks the notes of the current chain up again and tells the menu whether any scope has one.
+    func updateMark() async {
+        guard let chain = self.chain else { return }
+
+        let model = PanelModel(chain: chain, kinds: self.library.kinds)
+        var hasNote = false
+        for section in model.sections {
+            guard let key = section.key else { continue }
+
+            if await self.library.notes(for: key).isEmpty == false {
+                hasNote = true
+            }
+        }
+        guard chain == self.chain else { return } // A newer chain arrived while the notes were read.
+
+        self.onMarkChange?(hasNote)
     }
 
     private func receive(_ chain: ContextChain) {
         self.chain = chain
+        Task {
+            await self.updateMark()
+        }
         self.refresh(updatesPanel: self.isPanelVisible && self.isPinned)
     }
 
@@ -145,6 +172,11 @@ final class PanelController: NSObject, NSWindowDelegate {
             columns.spacing = 8
             for kind in section.kinds {
                 let editor = NoteEditor(key: key, kind: kind, note: found[kind], labelled: model.labelsColumns, library: self.library)
+                editor.onSaved = { [weak self] in
+                    Task {
+                        await self?.updateMark()
+                    }
+                }
                 self.editors.append(editor)
                 columns.addArrangedSubview(editor.view)
             }

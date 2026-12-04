@@ -46,6 +46,7 @@ targets:
       - App/Markdown
       - App/Panel/PanelModel.swift
       - App/Panel/ScopeSection.swift
+      - App/HotKey/HotKeyCombo.swift
     dependencies:
       - package: ghostnote
         product: GhostnoteEngine
