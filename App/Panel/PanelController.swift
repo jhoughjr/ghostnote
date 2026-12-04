@@ -14,6 +14,7 @@ final class PanelController: NSObject, NSWindowDelegate {
     private var watchTask: Task<Void, Never>?
     private var refreshTask: Task<Void, Never>?
     private var chain: ContextChain?
+    private var editors: [NoteEditor] = []
 
     var isPinned: Bool {
         self.pinButton.state == .on
@@ -58,6 +59,16 @@ final class PanelController: NSObject, NSWindowDelegate {
 
     func hidePanel() {
         self.panel.orderOut(nil)
+        Task {
+            await self.flush()
+        }
+    }
+
+    /// Saves every editor that has typed text waiting, for a hide or a quit.
+    func flush() async {
+        for editor in self.editors {
+            await editor.flush()
+        }
     }
 
     func togglePanel() {
@@ -83,6 +94,10 @@ final class PanelController: NSObject, NSWindowDelegate {
 
         self.refreshTask?.cancel()
         self.refreshTask = Task {
+            await self.flush()
+            // A refused save keeps its text on screen, so the panel does not rebuild until the user picks.
+            guard self.editors.contains(where: \.hasConflict) == false else { return }
+
             let model = PanelModel(chain: chain, kinds: self.library.kinds)
             var loaded: [[FolderKind: Note]] = []
             for section in model.sections {
@@ -107,6 +122,7 @@ final class PanelController: NSObject, NSWindowDelegate {
         root.spacing = 8
         root.edgeInsets = NSEdgeInsets(top: 8, left: 12, bottom: 12, right: 12)
         root.addArrangedSubview(self.pinButton)
+        self.editors = []
 
         if model.showsPermissionRow {
             root.addArrangedSubview(self.permissionRow())
@@ -120,7 +136,7 @@ final class PanelController: NSObject, NSWindowDelegate {
             root.addArrangedSubview(header)
             header.widthAnchor.constraint(equalTo: root.widthAnchor, constant: -24).isActive = true
 
-            guard section.key != nil else { continue }
+            guard let key = section.key else { continue }
 
             let columns = NSStackView()
             columns.orientation = .horizontal
@@ -128,8 +144,9 @@ final class PanelController: NSObject, NSWindowDelegate {
             columns.alignment = .top
             columns.spacing = 8
             for kind in section.kinds {
-                let column = NoteColumn(kind: kind, note: found[kind], labelled: model.labelsColumns)
-                columns.addArrangedSubview(column.view)
+                let editor = NoteEditor(key: key, kind: kind, note: found[kind], labelled: model.labelsColumns, library: self.library)
+                self.editors.append(editor)
+                columns.addArrangedSubview(editor.view)
             }
             root.addArrangedSubview(columns)
             columns.widthAnchor.constraint(equalTo: root.widthAnchor, constant: -24).isActive = true

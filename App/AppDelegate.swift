@@ -18,4 +18,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             await self.controller.start()
         }
     }
+
+    /// Saves typed text before the app ends, because a pause that has not run yet would lose it.
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        Task {
+            await self.controller.flush()
+            NSApp.reply(toApplicationShouldTerminate: true)
+        }
+        return .terminateLater
+    }
 }
