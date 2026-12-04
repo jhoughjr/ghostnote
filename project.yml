@@ -1,0 +1,62 @@
+name: Ghostnote
+options:
+  bundleIdPrefix: net.jimmyhoughjr
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+packages:
+  ghostnote:
+    path: .
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
+    DEVELOPMENT_TEAM: L9G66SYUL8
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Ghostnote:
+    type: application
+    platform: macOS
+    sources:
+      - App
+    dependencies:
+      - package: ghostnote
+        product: GhostnoteEngine
+      - package: ghostnote
+        product: GhostnoteStore
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Ghostnote
+        LSUIElement: true
+        LSMinimumSystemVersion: "15.0"
+        NSAppleEventsUsageDescription: Ghostnote asks the front app for its document or web page, so the note for it can show.
+        NSHumanReadableCopyright: MIT License
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: net.jimmyhoughjr.Ghostnote
+        PRODUCT_NAME: Ghostnote
+        GENERATE_INFOPLIST_FILE: NO
+  GhostnoteAppTests:
+    type: bundle.unit-test
+    platform: macOS
+    # The tests compile the pure sources they cover, so no test run starts the app.
+    sources:
+      - Tests/GhostnoteAppTests
+    dependencies:
+      - package: ghostnote
+        product: GhostnoteEngine
+      - package: ghostnote
+        product: GhostnoteStore
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: net.jimmyhoughjr.GhostnoteAppTests
+schemes:
+  Ghostnote:
+    build:
+      targets:
+        Ghostnote: all
+    test:
+      targets:
+        - GhostnoteAppTests

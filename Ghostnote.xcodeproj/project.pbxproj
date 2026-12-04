@@ -1,0 +1,498 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		023F6202265A65384BF8E929 /* GhostnoteEngine in Frameworks */ = {isa = PBXBuildFile; productRef = F32F3394A36427570CEFCFEC /* GhostnoteEngine */; };
+		03DCD90730AE77A1675D7F3A /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = D92E8480BBFB9FE8B6A920D5 /* main.swift */; };
+		0DAA82759F7F9A11A7F34872 /* LaunchEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C93F87107714A63688D65CD /* LaunchEnvironment.swift */; };
+		115A3F5D7F98A5DB8D9A6C14 /* MemoryStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = D82DC1B67181AA070C3AF89B /* MemoryStorage.swift */; };
+		18918DF03D3D05EAF037E9A6 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32C61C989FF9A02A20DD8AD8 /* AppSettings.swift */; };
+		2CAB540EE45DC78902C40749 /* SettingsStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF3BD7CBA898495B7B536A49 /* SettingsStorage.swift */; };
+		4229F3E71DDD09A088D6C12B /* UserDefaultsStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12E98219223A5675C629CC1A /* UserDefaultsStorage.swift */; };
+		5A5838BC6DB3A03F7703368E /* GhostnoteEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 8C8030ACC5335AD29C2DD30D /* GhostnoteEngine */; };
+		8CE97776D26D250039FA2073 /* GhostnoteStore in Frameworks */ = {isa = PBXBuildFile; productRef = 9D8A94CCDEE1A18F89649BE8 /* GhostnoteStore */; };
+		963B68965D6B61EECC6520C5 /* StatusMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C3876FC9737BB88E4ED84D4 /* StatusMenu.swift */; };
+		C520A716E08AB8EF7A5C7515 /* GhostnoteStore in Frameworks */ = {isa = PBXBuildFile; productRef = 9B89D3294228A4B5C864A369 /* GhostnoteStore */; };
+		D3279E5B5A9B6EEB670D006A /* PlaceholderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 084BD3A5CB0F461FC94446FF /* PlaceholderTests.swift */; };
+		F58DF607B5C5A4916D557D20 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E028439965AAFC56E4F622A7 /* AppDelegate.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		084BD3A5CB0F461FC94446FF /* PlaceholderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderTests.swift; sourceTree = "<group>"; };
+		12E98219223A5675C629CC1A /* UserDefaultsStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDefaultsStorage.swift; sourceTree = "<group>"; };
+		1C970BB2C3DEDCF322A919CF /* GhostnoteAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GhostnoteAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		32C61C989FF9A02A20DD8AD8 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		47516287FCBCC5FBAB1FA355 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		4C3876FC9737BB88E4ED84D4 /* StatusMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusMenu.swift; sourceTree = "<group>"; };
+		9C93F87107714A63688D65CD /* LaunchEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchEnvironment.swift; sourceTree = "<group>"; };
+		A2A0E941F385E2EF2FE173BF /* ghostnote */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ghostnote; path = .; sourceTree = SOURCE_ROOT; };
+		D82DC1B67181AA070C3AF89B /* MemoryStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryStorage.swift; sourceTree = "<group>"; };
+		D92E8480BBFB9FE8B6A920D5 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		DF814C2686DB29303A6BD3F8 /* Ghostnote.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Ghostnote.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E028439965AAFC56E4F622A7 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		EF3BD7CBA898495B7B536A49 /* SettingsStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStorage.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D0B9F2EDF2EDA59065B6668F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A5838BC6DB3A03F7703368E /* GhostnoteEngine in Frameworks */,
+				8CE97776D26D250039FA2073 /* GhostnoteStore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F0DB67CFB93FCAC7E799AB3B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				023F6202265A65384BF8E929 /* GhostnoteEngine in Frameworks */,
+				C520A716E08AB8EF7A5C7515 /* GhostnoteStore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		175F672544778C866B269885 = {
+			isa = PBXGroup;
+			children = (
+				DCE7E950D4436287859549E3 /* App */,
+				F0238605D210A34578B3A9A5 /* Packages */,
+				1D03C4968F48ABA53202E748 /* Tests */,
+				5396AF3101AB0E4F4ABB4AA2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1D03C4968F48ABA53202E748 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				7094890A43017621CFD95AA8 /* GhostnoteAppTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		5396AF3101AB0E4F4ABB4AA2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DF814C2686DB29303A6BD3F8 /* Ghostnote.app */,
+				1C970BB2C3DEDCF322A919CF /* GhostnoteAppTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7094890A43017621CFD95AA8 /* GhostnoteAppTests */ = {
+			isa = PBXGroup;
+			children = (
+				084BD3A5CB0F461FC94446FF /* PlaceholderTests.swift */,
+			);
+			path = GhostnoteAppTests;
+			sourceTree = "<group>";
+		};
+		AD7683E3E431F6597AB66C2A /* Menu */ = {
+			isa = PBXGroup;
+			children = (
+				4C3876FC9737BB88E4ED84D4 /* StatusMenu.swift */,
+			);
+			path = Menu;
+			sourceTree = "<group>";
+		};
+		C8423BAA485274E468F24CA3 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				32C61C989FF9A02A20DD8AD8 /* AppSettings.swift */,
+				9C93F87107714A63688D65CD /* LaunchEnvironment.swift */,
+				D82DC1B67181AA070C3AF89B /* MemoryStorage.swift */,
+				EF3BD7CBA898495B7B536A49 /* SettingsStorage.swift */,
+				12E98219223A5675C629CC1A /* UserDefaultsStorage.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		DCE7E950D4436287859549E3 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				E028439965AAFC56E4F622A7 /* AppDelegate.swift */,
+				47516287FCBCC5FBAB1FA355 /* Info.plist */,
+				D92E8480BBFB9FE8B6A920D5 /* main.swift */,
+				AD7683E3E431F6597AB66C2A /* Menu */,
+				C8423BAA485274E468F24CA3 /* Settings */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		F0238605D210A34578B3A9A5 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				A2A0E941F385E2EF2FE173BF /* ghostnote */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		47512212CA6129AC125BE82E /* Ghostnote */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2C6D1AF569EB830D930CDF8C /* Build configuration list for PBXNativeTarget "Ghostnote" */;
+			buildPhases = (
+				5560A77E141D278E126A4913 /* Sources */,
+				F0DB67CFB93FCAC7E799AB3B /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Ghostnote;
+			packageProductDependencies = (
+				F32F3394A36427570CEFCFEC /* GhostnoteEngine */,
+				9B89D3294228A4B5C864A369 /* GhostnoteStore */,
+			);
+			productName = Ghostnote;
+			productReference = DF814C2686DB29303A6BD3F8 /* Ghostnote.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A4CA9A3A73C725B006D3F5C4 /* GhostnoteAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DCE0A6FD83D44EEAA8C94F2E /* Build configuration list for PBXNativeTarget "GhostnoteAppTests" */;
+			buildPhases = (
+				0A82775CFDB9F347DE19BBBD /* Sources */,
+				D0B9F2EDF2EDA59065B6668F /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GhostnoteAppTests;
+			packageProductDependencies = (
+				8C8030ACC5335AD29C2DD30D /* GhostnoteEngine */,
+				9D8A94CCDEE1A18F89649BE8 /* GhostnoteStore */,
+			);
+			productName = GhostnoteAppTests;
+			productReference = 1C970BB2C3DEDCF322A919CF /* GhostnoteAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9369A84837946DDB26588FBC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					47512212CA6129AC125BE82E = {
+						DevelopmentTeam = L9G66SYUL8;
+						ProvisioningStyle = Automatic;
+					};
+					A4CA9A3A73C725B006D3F5C4 = {
+						DevelopmentTeam = L9G66SYUL8;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 4A571D35F2E33EF5E898AC8E /* Build configuration list for PBXProject "Ghostnote" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 175F672544778C866B269885;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				348E0C6121BFDCBE3D9F7B39 /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5396AF3101AB0E4F4ABB4AA2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				47512212CA6129AC125BE82E /* Ghostnote */,
+				A4CA9A3A73C725B006D3F5C4 /* GhostnoteAppTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0A82775CFDB9F347DE19BBBD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D3279E5B5A9B6EEB670D006A /* PlaceholderTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5560A77E141D278E126A4913 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F58DF607B5C5A4916D557D20 /* AppDelegate.swift in Sources */,
+				18918DF03D3D05EAF037E9A6 /* AppSettings.swift in Sources */,
+				0DAA82759F7F9A11A7F34872 /* LaunchEnvironment.swift in Sources */,
+				115A3F5D7F98A5DB8D9A6C14 /* MemoryStorage.swift in Sources */,
+				2CAB540EE45DC78902C40749 /* SettingsStorage.swift in Sources */,
+				963B68965D6B61EECC6520C5 /* StatusMenu.swift in Sources */,
+				4229F3E71DDD09A088D6C12B /* UserDefaultsStorage.swift in Sources */,
+				03DCD90730AE77A1675D7F3A /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0EFAB7680CA98244B249F005 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.jimmyhoughjr.Ghostnote;
+				PRODUCT_NAME = Ghostnote;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		5177D9433B4B7972E3CDF0E1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.jimmyhoughjr.GhostnoteAppTests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		8D73445841217016D9408682 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = L9G66SYUL8;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		C52C50D59B5C125E5A0BEDD0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.jimmyhoughjr.GhostnoteAppTests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		DEEA832CA67307444531F286 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.jimmyhoughjr.Ghostnote;
+				PRODUCT_NAME = Ghostnote;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		FDF3A341592F98F245D21776 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = L9G66SYUL8;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2C6D1AF569EB830D930CDF8C /* Build configuration list for PBXNativeTarget "Ghostnote" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DEEA832CA67307444531F286 /* Debug */,
+				0EFAB7680CA98244B249F005 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4A571D35F2E33EF5E898AC8E /* Build configuration list for PBXProject "Ghostnote" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8D73445841217016D9408682 /* Debug */,
+				FDF3A341592F98F245D21776 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DCE0A6FD83D44EEAA8C94F2E /* Build configuration list for PBXNativeTarget "GhostnoteAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C52C50D59B5C125E5A0BEDD0 /* Debug */,
+				5177D9433B4B7972E3CDF0E1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		348E0C6121BFDCBE3D9F7B39 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8C8030ACC5335AD29C2DD30D /* GhostnoteEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GhostnoteEngine;
+		};
+		9B89D3294228A4B5C864A369 /* GhostnoteStore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GhostnoteStore;
+		};
+		9D8A94CCDEE1A18F89649BE8 /* GhostnoteStore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GhostnoteStore;
+		};
+		F32F3394A36427570CEFCFEC /* GhostnoteEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GhostnoteEngine;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 9369A84837946DDB26588FBC /* Project object */;
+}
