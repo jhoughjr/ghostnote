@@ -43,6 +43,8 @@ targets:
     # The tests compile the pure sources they cover, so no test run starts the app.
     sources:
       - Tests/GhostnoteAppTests
+      - App/Panel/PanelModel.swift
+      - App/Panel/ScopeSection.swift
     dependencies:
       - package: ghostnote
         product: GhostnoteEngine

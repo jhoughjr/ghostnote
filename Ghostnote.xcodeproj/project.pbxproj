@@ -9,32 +9,46 @@
 /* Begin PBXBuildFile section */
 		023F6202265A65384BF8E929 /* GhostnoteEngine in Frameworks */ = {isa = PBXBuildFile; productRef = F32F3394A36427570CEFCFEC /* GhostnoteEngine */; };
 		03DCD90730AE77A1675D7F3A /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = D92E8480BBFB9FE8B6A920D5 /* main.swift */; };
+		0600FFF4C60B8AC65ADB90FC /* PanelModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6B0A483359EE39FA9C78F0F /* PanelModel.swift */; };
+		061576C51D085180F2A89E46 /* PanelModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6B0A483359EE39FA9C78F0F /* PanelModel.swift */; };
 		0DAA82759F7F9A11A7F34872 /* LaunchEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C93F87107714A63688D65CD /* LaunchEnvironment.swift */; };
 		115A3F5D7F98A5DB8D9A6C14 /* MemoryStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = D82DC1B67181AA070C3AF89B /* MemoryStorage.swift */; };
 		18918DF03D3D05EAF037E9A6 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32C61C989FF9A02A20DD8AD8 /* AppSettings.swift */; };
+		272ED24E0E1DC12F09CE9F5A /* ScopeSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2552A9F01DD8ED019F6D644 /* ScopeSection.swift */; };
 		2CAB540EE45DC78902C40749 /* SettingsStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF3BD7CBA898495B7B536A49 /* SettingsStorage.swift */; };
 		4229F3E71DDD09A088D6C12B /* UserDefaultsStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12E98219223A5675C629CC1A /* UserDefaultsStorage.swift */; };
+		53C7CFAD61FF0B22DC7E7D80 /* NotePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED79D1E77F396C1670142F3 /* NotePanel.swift */; };
+		544B62D32E569F0E90D0ABD6 /* ScopeSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2552A9F01DD8ED019F6D644 /* ScopeSection.swift */; };
 		5A5838BC6DB3A03F7703368E /* GhostnoteEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 8C8030ACC5335AD29C2DD30D /* GhostnoteEngine */; };
+		808442E9B4431A554194EEA9 /* PanelModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ED279E3DAD34ABA14E312ED /* PanelModelTests.swift */; };
 		8CE97776D26D250039FA2073 /* GhostnoteStore in Frameworks */ = {isa = PBXBuildFile; productRef = 9D8A94CCDEE1A18F89649BE8 /* GhostnoteStore */; };
 		963B68965D6B61EECC6520C5 /* StatusMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C3876FC9737BB88E4ED84D4 /* StatusMenu.swift */; };
+		9D90879489B8ED6CF0F2B1CC /* NoteLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78FB769D6A4167F73EE55D42 /* NoteLibrary.swift */; };
+		9F693BC624BA3F6AADCA708C /* PanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4718F217997DD76587BC84B8 /* PanelController.swift */; };
 		C520A716E08AB8EF7A5C7515 /* GhostnoteStore in Frameworks */ = {isa = PBXBuildFile; productRef = 9B89D3294228A4B5C864A369 /* GhostnoteStore */; };
-		D3279E5B5A9B6EEB670D006A /* PlaceholderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 084BD3A5CB0F461FC94446FF /* PlaceholderTests.swift */; };
 		F58DF607B5C5A4916D557D20 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E028439965AAFC56E4F622A7 /* AppDelegate.swift */; };
+		F6CC673281DA81353D08472B /* NoteColumn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F64DAC8312DC4DF7847BCA8 /* NoteColumn.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		084BD3A5CB0F461FC94446FF /* PlaceholderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderTests.swift; sourceTree = "<group>"; };
 		12E98219223A5675C629CC1A /* UserDefaultsStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDefaultsStorage.swift; sourceTree = "<group>"; };
 		1C970BB2C3DEDCF322A919CF /* GhostnoteAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GhostnoteAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		32C61C989FF9A02A20DD8AD8 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		3ED279E3DAD34ABA14E312ED /* PanelModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelModelTests.swift; sourceTree = "<group>"; };
+		4718F217997DD76587BC84B8 /* PanelController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelController.swift; sourceTree = "<group>"; };
 		47516287FCBCC5FBAB1FA355 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		4C3876FC9737BB88E4ED84D4 /* StatusMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusMenu.swift; sourceTree = "<group>"; };
+		5F64DAC8312DC4DF7847BCA8 /* NoteColumn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteColumn.swift; sourceTree = "<group>"; };
+		78FB769D6A4167F73EE55D42 /* NoteLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteLibrary.swift; sourceTree = "<group>"; };
 		9C93F87107714A63688D65CD /* LaunchEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchEnvironment.swift; sourceTree = "<group>"; };
+		A2552A9F01DD8ED019F6D644 /* ScopeSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScopeSection.swift; sourceTree = "<group>"; };
 		A2A0E941F385E2EF2FE173BF /* ghostnote */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ghostnote; path = .; sourceTree = SOURCE_ROOT; };
 		D82DC1B67181AA070C3AF89B /* MemoryStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryStorage.swift; sourceTree = "<group>"; };
 		D92E8480BBFB9FE8B6A920D5 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		DED79D1E77F396C1670142F3 /* NotePanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotePanel.swift; sourceTree = "<group>"; };
 		DF814C2686DB29303A6BD3F8 /* Ghostnote.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Ghostnote.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E028439965AAFC56E4F622A7 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		E6B0A483359EE39FA9C78F0F /* PanelModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelModel.swift; sourceTree = "<group>"; };
 		EF3BD7CBA898495B7B536A49 /* SettingsStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStorage.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -78,6 +92,14 @@
 			path = Tests;
 			sourceTree = "<group>";
 		};
+		43365A678EF812C6AC1E516E /* Library */ = {
+			isa = PBXGroup;
+			children = (
+				78FB769D6A4167F73EE55D42 /* NoteLibrary.swift */,
+			);
+			path = Library;
+			sourceTree = "<group>";
+		};
 		5396AF3101AB0E4F4ABB4AA2 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -90,9 +112,21 @@
 		7094890A43017621CFD95AA8 /* GhostnoteAppTests */ = {
 			isa = PBXGroup;
 			children = (
-				084BD3A5CB0F461FC94446FF /* PlaceholderTests.swift */,
+				3ED279E3DAD34ABA14E312ED /* PanelModelTests.swift */,
 			);
 			path = GhostnoteAppTests;
+			sourceTree = "<group>";
+		};
+		9A5E8022C816F70725C92FA7 /* Panel */ = {
+			isa = PBXGroup;
+			children = (
+				5F64DAC8312DC4DF7847BCA8 /* NoteColumn.swift */,
+				DED79D1E77F396C1670142F3 /* NotePanel.swift */,
+				4718F217997DD76587BC84B8 /* PanelController.swift */,
+				E6B0A483359EE39FA9C78F0F /* PanelModel.swift */,
+				A2552A9F01DD8ED019F6D644 /* ScopeSection.swift */,
+			);
+			path = Panel;
 			sourceTree = "<group>";
 		};
 		AD7683E3E431F6597AB66C2A /* Menu */ = {
@@ -121,7 +155,9 @@
 				E028439965AAFC56E4F622A7 /* AppDelegate.swift */,
 				47516287FCBCC5FBAB1FA355 /* Info.plist */,
 				D92E8480BBFB9FE8B6A920D5 /* main.swift */,
+				43365A678EF812C6AC1E516E /* Library */,
 				AD7683E3E431F6597AB66C2A /* Menu */,
+				9A5E8022C816F70725C92FA7 /* Panel */,
 				C8423BAA485274E468F24CA3 /* Settings */,
 			);
 			path = App;
@@ -225,7 +261,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D3279E5B5A9B6EEB670D006A /* PlaceholderTests.swift in Sources */,
+				0600FFF4C60B8AC65ADB90FC /* PanelModel.swift in Sources */,
+				808442E9B4431A554194EEA9 /* PanelModelTests.swift in Sources */,
+				272ED24E0E1DC12F09CE9F5A /* ScopeSection.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -237,6 +275,12 @@
 				18918DF03D3D05EAF037E9A6 /* AppSettings.swift in Sources */,
 				0DAA82759F7F9A11A7F34872 /* LaunchEnvironment.swift in Sources */,
 				115A3F5D7F98A5DB8D9A6C14 /* MemoryStorage.swift in Sources */,
+				F6CC673281DA81353D08472B /* NoteColumn.swift in Sources */,
+				9D90879489B8ED6CF0F2B1CC /* NoteLibrary.swift in Sources */,
+				53C7CFAD61FF0B22DC7E7D80 /* NotePanel.swift in Sources */,
+				9F693BC624BA3F6AADCA708C /* PanelController.swift in Sources */,
+				061576C51D085180F2A89E46 /* PanelModel.swift in Sources */,
+				544B62D32E569F0E90D0ABD6 /* ScopeSection.swift in Sources */,
 				2CAB540EE45DC78902C40749 /* SettingsStorage.swift in Sources */,
 				963B68965D6B61EECC6520C5 /* StatusMenu.swift in Sources */,
 				4229F3E71DDD09A088D6C12B /* UserDefaultsStorage.swift in Sources */,

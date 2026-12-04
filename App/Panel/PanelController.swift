@@ -1,0 +1,175 @@
+import AppKit
+import GhostnoteEngine
+import GhostnoteStore
+
+/// The panel controller owns the engine, the watch on it, and the one panel that shows the notes of the current context.
+/// An unpinned panel shows the context it opened on and hides when it loses the key. A pinned panel stays and follows the context.
+/// A chain that arrives never makes the panel key, so an update takes no focus from the front app.
+@MainActor
+final class PanelController: NSObject, NSWindowDelegate {
+    private let engine = ContextEngine()
+    private let library: NoteLibrary
+    private let panel = NotePanel()
+    private let pinButton = NSButton(checkboxWithTitle: "Pin", target: nil, action: nil)
+    private var watchTask: Task<Void, Never>?
+    private var refreshTask: Task<Void, Never>?
+    private var chain: ContextChain?
+
+    var isPinned: Bool {
+        self.pinButton.state == .on
+    }
+
+    var isPanelVisible: Bool {
+        self.panel.isVisible
+    }
+
+    init(library: NoteLibrary) {
+        self.library = library
+        super.init()
+
+        self.pinButton.target = self
+        self.pinButton.action = #selector(PanelController.pinChanged)
+        self.panel.delegate = self
+        self.panel.onCancel = { [weak self] in
+            guard let self, self.isPinned == false else { return }
+
+            self.hidePanel()
+        }
+        self.panel.center()
+    }
+
+    func start() async {
+        guard self.watchTask == nil else { return }
+
+        await self.engine.start()
+        let (_, stream) = await self.engine.watch()
+        self.watchTask = Task {
+            for await chain in stream {
+                self.receive(chain)
+            }
+        }
+    }
+
+    /// Shows the panel on the current context at once, and makes it key so the user can type.
+    func showPanel() {
+        self.refresh(updatesPanel: true)
+        self.panel.makeKeyAndOrderFront(nil)
+    }
+
+    func hidePanel() {
+        self.panel.orderOut(nil)
+    }
+
+    func togglePanel() {
+        if self.isPanelVisible {
+            self.hidePanel()
+        } else {
+            self.showPanel()
+        }
+    }
+
+    /// Reads the notes again after a folder change in the settings.
+    func libraryChanged() {
+        self.refresh(updatesPanel: self.isPanelVisible)
+    }
+
+    private func receive(_ chain: ContextChain) {
+        self.chain = chain
+        self.refresh(updatesPanel: self.isPanelVisible && self.isPinned)
+    }
+
+    private func refresh(updatesPanel: Bool) {
+        guard updatesPanel, let chain = self.chain else { return }
+
+        self.refreshTask?.cancel()
+        self.refreshTask = Task {
+            let model = PanelModel(chain: chain, kinds: self.library.kinds)
+            var loaded: [[FolderKind: Note]] = []
+            for section in model.sections {
+                if let key = section.key {
+                    loaded.append(await self.library.notes(for: key))
+                } else {
+                    loaded.append([:])
+                }
+            }
+            guard Task.isCancelled == false else { return }
+
+            self.assemble(model, notes: loaded)
+        }
+    }
+
+    // MARK: - Building the panel
+
+    private func assemble(_ model: PanelModel, notes: [[FolderKind: Note]]) {
+        let root = NSStackView()
+        root.orientation = .vertical
+        root.alignment = .leading
+        root.spacing = 8
+        root.edgeInsets = NSEdgeInsets(top: 8, left: 12, bottom: 12, right: 12)
+        root.addArrangedSubview(self.pinButton)
+
+        if model.showsPermissionRow {
+            root.addArrangedSubview(self.permissionRow())
+        }
+
+        for (section, found) in zip(model.sections, notes) {
+            let header = NSTextField(labelWithString: "\(section.level)  \(section.detail)")
+            header.font = .systemFont(ofSize: 11, weight: .semibold)
+            header.textColor = .secondaryLabelColor
+            header.lineBreakMode = .byTruncatingMiddle
+            root.addArrangedSubview(header)
+            header.widthAnchor.constraint(equalTo: root.widthAnchor, constant: -24).isActive = true
+
+            guard section.key != nil else { continue }
+
+            let columns = NSStackView()
+            columns.orientation = .horizontal
+            columns.distribution = .fillEqually
+            columns.alignment = .top
+            columns.spacing = 8
+            for kind in section.kinds {
+                let column = NoteColumn(kind: kind, note: found[kind], labelled: model.labelsColumns)
+                columns.addArrangedSubview(column.view)
+            }
+            root.addArrangedSubview(columns)
+            columns.widthAnchor.constraint(equalTo: root.widthAnchor, constant: -24).isActive = true
+        }
+
+        self.panel.contentView = root
+    }
+
+    /// The row that opens the Accessibility setting, shown when the document scope reads no permission.
+    private func permissionRow() -> NSView {
+        let label = NSTextField(wrappingLabelWithString: "Ghostnote needs the Accessibility permission to read the document or web page of the front app.")
+        label.font = .systemFont(ofSize: 12)
+        let button = NSButton(title: "Open Accessibility settings", target: self, action: #selector(PanelController.openAccessibility))
+        let row = NSStackView(views: [label, button])
+        row.orientation = .horizontal
+        row.alignment = .centerY
+        row.spacing = 8
+        return row
+    }
+
+    // MARK: - Actions
+
+    @objc private func pinChanged() {
+        // Pinning on a panel that shows an older context brings it to the current one.
+        if self.isPinned {
+            self.refresh(updatesPanel: true)
+        }
+    }
+
+    @objc private func openAccessibility() {
+        guard let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") else { return }
+
+        NSWorkspace.shared.open(url)
+    }
+
+    // MARK: - NSWindowDelegate
+
+    func windowDidResignKey(_ notification: Notification) {
+        guard self.isPinned == false else { return }
+
+        self.hidePanel()
+    }
+}
